@@ -1,0 +1,170 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:DInos.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="DInos.Views.MainView"
+             x:DataType="vm:MainViewModel">
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <!-- COLORES PARA TEMA CLARO Y OSCURO -->
+<UserControl.Resources>
+    <ResourceDictionary>
+        <ResourceDictionary.ThemeDictionaries>
+            <ResourceDictionary x:Key="Light">
+                <SolidColorBrush x:Key="PageBg" Color="#F3F5F9"/>
+                <SolidColorBrush x:Key="CardBg" Color="#FFFFFF"/>
+                <SolidColorBrush x:Key="CardBorder" Color="#E2E8F0"/>
+                <SolidColorBrush x:Key="MainText" Color="#17243A"/>
+                <SolidColorBrush x:Key="MutedText" Color="#64748B"/>
+                <SolidColorBrush x:Key="AccentBg" Color="#15803D"/>
+                <SolidColorBrush x:Key="AccentText" Color="#FFFFFF"/>
+            </ResourceDictionary>
+            <ResourceDictionary x:Key="Dark">
+                <SolidColorBrush x:Key="PageBg" Color="#101318"/>
+                <SolidColorBrush x:Key="CardBg" Color="#1C222B"/>
+                <SolidColorBrush x:Key="CardBorder" Color="#333B48"/>
+                <SolidColorBrush x:Key="MainText" Color="#F1F5F9"/>
+                <SolidColorBrush x:Key="MutedText" Color="#94A3B8"/>
+                <SolidColorBrush x:Key="AccentBg" Color="#166534"/>
+                <SolidColorBrush x:Key="AccentText" Color="#FFFFFF"/>
+            </ResourceDictionary>
+        </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+</UserControl.Resources>
+
+<ScrollViewer Background="{DynamicResource PageBg}">
+    <StackPanel Margin="14" Spacing="14">
+        <NativeWebView Width="200" Height="200"
+                       x:Name="NavegadorWeb"
+                       NavigationCompleted="Navegador_LoginCompletado"
+                       Source="http://192.168.29.12:10006/login"/>
+        <TextBlock x:Name="TOKEN"/>
+        <!-- CABECERA -->
+        <Border Background="{DynamicResource CardBg}"
+                BorderBrush="{DynamicResource CardBorder}"
+                BorderThickness="1"
+                CornerRadius="14"
+                Padding="18">
+            <StackPanel Spacing="5">
+                <TextBlock Text="🦖 DinoManager"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           Foreground="{DynamicResource MainText}"/>
+                <TextBlock Text="Gestión de dinosaurios"
+                           FontSize="14"
+                           Foreground="{DynamicResource MutedText}"/>
+                <TextBlock Text="SQLite · Entity Framework Core"
+                           FontSize="12"
+                           Foreground="{DynamicResource MutedText}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- FORMULARIO -->
+        <Border Background="{DynamicResource CardBg}"
+                BorderBrush="{DynamicResource CardBorder}"
+                BorderThickness="1"
+                CornerRadius="14"
+                Padding="16">
+            <StackPanel Spacing="10">
+                <TextBlock Text="Datos del dinosaurio"
+                           FontSize="19"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource MainText}"/>
+                <TextBlock Text="Nombre"
+                           Foreground="{DynamicResource MainText}"/>
+                <TextBox Watermark="Ej. Rex" 
+                         Text="{Binding Dino.Nombre}"/>
+                <TextBlock Text="Especie"
+                           Foreground="{DynamicResource MainText}"/>
+                <TextBox Watermark="Ej. Tiranosaurio"
+                         Text="{Binding Dino.Especie}"/>
+                <TextBlock Text="Peso (kg)"
+                           Foreground="{DynamicResource MainText}"/>
+                <TextBox Watermark="Ej. 7000"
+                         Text="{Binding Dino.Peso}"/>
+
+                <!-- COMMANDS: se añadirán en clase -->
+                <Button Content="Guardar dinosaurio"
+                        Background="{DynamicResource AccentBg}"
+                        Foreground="{DynamicResource AccentText}"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Command="{Binding InsertarCommand}"
+                        Margin="0,8,0,0"/>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Button Grid.Column="0"
+                            Content="Nuevo"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"/>
+                    <Button Grid.Column="1"
+                            Content="Eliminar"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"/>
+                </Grid>
+
+                <!-- Estado de la operación: se enlazará más adelante -->
+                <TextBlock Foreground="{DynamicResource MutedText}"
+                           TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+
+        <!-- DINOSAURIOS ALMACENADOS EN SQLITE LOCAL -->
+        <Border Background="{DynamicResource CardBg}"
+                BorderBrush="{DynamicResource CardBorder}"
+                BorderThickness="1"
+                CornerRadius="14"
+                Padding="16">
+            <StackPanel Spacing="12">
+                <TextBlock Text="Dinosaurios registrados"
+                           FontSize="19"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource MainText}"/>
+                <TextBlock Text="Selecciona uno para editarlo."
+                           FontSize="12"
+                           Foreground="{DynamicResource MutedText}"/>
+
+                <!-- ItemsSource y SelectedItem: se añadirán en clase -->
+                <DataGrid AutoGenerateColumns="True"
+                          IsReadOnly="True"
+                          Height="240"
+                          RowHeight="42"
+                          ItemsSource="{Binding ListaDinosaurios}"
+                          HeadersVisibility="Column"/>
+
+                <Button Content="Actualizar listado"
+                        Command="{Binding CargarCommand}"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <!-- DINOSAURIOS DESCARGADOS DESDE POSTGRESQL -->
+        <Border Background="{DynamicResource CardBg}"
+                BorderBrush="{DynamicResource CardBorder}"
+                BorderThickness="1"
+                CornerRadius="14"
+                Padding="16">
+            <StackPanel Spacing="12">
+                <TextBlock Text="Dinosaurios de PostgreSQL"
+                           FontSize="19"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource MainText}"/>
+                <Button Content="Sincronizar con PostgreSQL"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"/>
+                <!-- ItemsSource remoto: se añadirá en clase -->
+                <DataGrid AutoGenerateColumns="True"
+                          IsReadOnly="True"
+                          Height="200"/>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</ScrollViewer>
+    
+</UserControl>

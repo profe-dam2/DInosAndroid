@@ -1,0 +1,11 @@
+﻿<Solution>
+  <Project Path="DInos.Android/DInos.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="DInos.Browser/DInos.Browser.csproj" />
+  <Project Path="DInos.Desktop/DInos.Desktop.csproj" />
+  <Project Path="DInos.iOS/DInos.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="DInos/DInos.csproj" />
+</Solution>
