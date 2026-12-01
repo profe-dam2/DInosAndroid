@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:DInos.ViewModels"
+             xmlns:dialogHostAvalonia="clr-namespace:DialogHostAvalonia;assembly=DialogHost.Avalonia"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="DInos.Views.MainView"
              x:DataType="vm:MainViewModel">
@@ -11,6 +12,11 @@
              to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
         <vm:MainViewModel />
     </Design.DataContext>
+    <Interaction.Behaviors>
+        <EventTriggerBehavior EventName="Loaded">
+            <InvokeCommandAction Command="{Binding AbrirLoginCommand}" />
+        </EventTriggerBehavior>
+    </Interaction.Behaviors>
 
     <!-- COLORES PARA TEMA CLARO Y OSCURO -->
 <UserControl.Resources>
@@ -38,12 +44,16 @@
     </ResourceDictionary>
 </UserControl.Resources>
 
-<ScrollViewer Background="{DynamicResource PageBg}">
+    <Grid>
+        <dialogHostAvalonia:DialogHost ZIndex="3"
+                                       Identifier="LoginDialog"
+                                       CloseOnClickAway="False">
+            <dialogHostAvalonia:DialogHost.DialogContent />
+        </dialogHostAvalonia:DialogHost>
+        <ScrollViewer Background="{DynamicResource PageBg}">
+    
     <StackPanel Margin="14" Spacing="14">
-        <NativeWebView Width="200" Height="200"
-                       x:Name="NavegadorWeb"
-                       NavigationCompleted="Navegador_LoginCompletado"
-                       Source="http://192.168.29.12:10006/login"/>
+        <Button Content="ABRIR" Command="{Binding AbrirLoginCommand}"/>
         <TextBlock x:Name="TOKEN"/>
         <!-- CABECERA -->
         <Border Background="{DynamicResource CardBg}"
@@ -166,5 +176,7 @@
         </Border>
     </StackPanel>
 </ScrollViewer>
+    </Grid>
+
     
 </UserControl>

@@ -19,8 +19,11 @@
             <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
         </PackageReference>
         <PackageReference Include="CommunityToolkit.Mvvm"/>
+        <PackageReference Include="DialogHost.Avalonia" />
         <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
         <PackageReference Include="Sandreas.Avalonia.SimplePreferences" />
         <PackageReference Include="ShadUI" />
+        <PackageReference Include="Shiny.Core" />
+        <PackageReference Include="Xaml.Behaviors.Avalonia" />
     </ItemGroup>
 </Project>

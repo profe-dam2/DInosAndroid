@@ -1,5 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:installLocation="auto">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+		  android:installLocation="auto">
+
+	<!-- Permitir conexiones y consultar el estado de la red -->
 	<uses-permission android:name="android.permission.INTERNET" />
-	<application android:usesCleartextTraffic="true" android:label="DInos" android:icon="@drawable/Icon" />
+	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+	<!-- HTTP permitido únicamente para las pruebas de clase -->
+	<application android:usesCleartextTraffic="true"
+				 android:label="AndroidExample"
+				 android:icon="@drawable/Icon" />
 </manifest>
